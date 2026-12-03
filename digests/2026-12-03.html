@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI &amp; Math Weekly Digest — Nov 26–Dec 3, 2026</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --bg-card: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --accent: #7c3aed;
+    --accent-2: #0d9488;
+    --border: #e4e2dd;
+    --tag-ml-bg: #ede9fe;
+    --tag-ml-text: #5b21b6;
+    --tag-math-bg: #ccfbf1;
+    --tag-math-text: #0f766e;
+    --tag-lab-bg: #fef3c7;
+    --tag-lab-text: #92400e;
+    --tag-blog-bg: #fee2e2;
+    --tag-blog-text: #991b1b;
+    --link: #6d28d9;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121212;
+      --bg-card: #1c1c1e;
+      --text: #eceae6;
+      --text-muted: #a3a19c;
+      --accent: #a78bfa;
+      --accent-2: #5eead4;
+      --border: #2e2e30;
+      --tag-ml-bg: #2e1f5e;
+      --tag-ml-text: #d8c9ff;
+      --tag-math-bg: #0f3d38;
+      --tag-math-text: #99f6e4;
+      --tag-lab-bg: #46330a;
+      --tag-lab-text: #fde68a;
+      --tag-blog-bg: #4a1414;
+      --tag-blog-text: #fecaca;
+      --link: #c4b5fd;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121212;
+    --bg-card: #1c1c1e;
+    --text: #eceae6;
+    --text-muted: #a3a19c;
+    --accent: #a78bfa;
+    --accent-2: #5eead4;
+    --border: #2e2e30;
+    --tag-ml-bg: #2e1f5e;
+    --tag-ml-text: #d8c9ff;
+    --tag-math-bg: #0f3d38;
+    --tag-math-text: #99f6e4;
+    --tag-lab-bg: #46330a;
+    --tag-lab-text: #fde68a;
+    --tag-blog-bg: #4a1414;
+    --tag-blog-text: #fecaca;
+    --link: #c4b5fd;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+  }
+
+  header {
+    margin-bottom: 36px;
+  }
+
+  header h1 {
+    font-size: 1.7rem;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  header .subtitle {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    max-width: 60ch;
+  }
+
+  header .daterange {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--tag-ml-bg);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  nav.toc {
+    margin: 24px 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  nav.toc a {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  nav.toc a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  section.group {
+    margin-top: 44px;
+  }
+
+  section.group h2 {
+    font-size: 1.2rem;
+    margin: 0 0 4px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  section.group p.group-desc {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin: 10px 0 20px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .card h3 {
+    font-size: 1.05rem;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .card h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .card h3 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .tag {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .tag.ml { background: var(--tag-ml-bg); color: var(--tag-ml-text); }
+  .tag.math { background: var(--tag-math-bg); color: var(--tag-math-text); }
+  .tag.lab { background: var(--tag-lab-bg); color: var(--tag-lab-text); }
+  .tag.blog { background: var(--tag-blog-bg); color: var(--tag-blog-text); }
+
+  .meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 6px 0 10px;
+  }
+
+  .summary {
+    font-size: 0.93rem;
+    color: var(--text);
+    margin: 0 0 10px;
+  }
+
+  .card a.readlink {
+    font-size: 0.85rem;
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .card a.readlink:hover {
+    text-decoration: underline;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  footer a { color: var(--link); }
+
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.4rem; }
+    .card { padding: 15px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI &amp; Math Weekly Digest</h1>
+  <div class="subtitle">New papers, research ideas, and technical writeups from the past week in machine learning, AI, and mathematics — curated for substance, not headlines.</div>
+  <span class="daterange">November 26 – December 3, 2026</span>
+
+  <nav class="toc">
+    <a href="#math-papers">Math Papers &amp; Ideas</a>
+    <a href="#ml-papers">ML/AI Papers</a>
+    <a href="#blog-posts">Independent Blog Posts</a>
+  </nav>
+</header>
+
+<section class="group" id="math-papers">
+  <h2>Math Papers &amp; Ideas</h2>
+  <p class="group-desc">The dominant math story of the season is still unresolved and, we think, under-covered here: a machine-checked Riemann Hypothesis claim and a rival all-human proof both landed on November 20 and spent the following days under formal and informal attack. Last week's digest missed it entirely (a gap in our own process worth flagging), so we're catching up on it now, alongside a quieter but genuinely new item: an independent formalization check of OpenAI's Nagata's-conjecture claim, posted right at the start of this week's window.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>The Riemann Hypothesis has two rival claimed proofs, and both now have rebuttals</h3>
+      <span class="tag math">Math</span>
+    </div>
+    <div class="meta">Levent Alpöge (Anthropic) with Claude; Alessandro Masullo / Ravi Vakil (Stanford/AMS) · posted ~Nov 20, 2026 · rebuttals Nov 20–24</div>
+    <p class="summary">On November 20, Anthropic mathematician Levent Alpöge posted a four-page note claiming he and Claude had proved the Riemann Hypothesis (and, he says, the generalized version for Dirichlet L-functions), backing it with a Lean formalization that the Lean FRO and Mathlib Initiative certified as internally consistent within a day. Hours later, AMS president Ravi Vakil released a competing ~940-page, entirely human-written draft proof of the Generalized Riemann Hypothesis by Stanford postdoc Alessandro Masullo, twelve years in the making under Brian Conrad's supervision. Neither has been refereed, and both have already drawn formal pushback: separate preprints titled "Invalidity of the Alpoge Proposed Proof" and "Invalidity of Masullo's Proof" appeared on PhilArchive/preprints.org between Nov 20–24, arguing the certified Lean statement doesn't actually establish the hypothesis as claimed. The practical upshot a week later: machine verification confirms the Lean code type-checks, which is a real and useful signal, but says nothing about whether a human has verified the underlying mathematical argument — Alpöge himself has acknowledged the raw AI-generated write-up (reportedly hundreds of thousands of lines) is currently unreadable and says he's working on a human-intelligible version. Treat this as "two unresolved claims under active scrutiny," not "solved."</p>
+    <a class="readlink" href="https://philpapers.org/versions/NIEIOT-2" target="_blank" rel="noopener">Read rebuttal →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.02169" target="_blank" rel="noopener">Nagata's Conjecture: Proof and Formalization by Open AI</a></h3>
+      <span class="tag math">Math</span>
+    </div>
+    <div class="meta">arXiv:2612.02169 · math.AG · submitted Dec 1, 2026</div>
+    <p class="summary">A quieter counterpart to the Riemann story: this paper is an independent mathematician's close read of OpenAI's own September 2026 claim to have resolved Nagata's conjecture (a 1959 open problem, arising from Nagata's work on Hilbert's 14th problem, about the minimal degree of a plane curve through generically-placed points with prescribed multiplicities). Rather than taking the lab's announcement at face value, the author reconstructs a self-contained version of the proof and separately checks that OpenAI's accompanying Lean formalization actually encodes the stated theorem rather than a quietly weaker variant — exactly the gap that's at the center of the Riemann Hypothesis dispute above. This kind of unglamorous, third-party formalization audit is arguably the more important story this week: it's what actually turns an AI-generated proof claim into mathematical knowledge.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.02169" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.02152" target="_blank" rel="noopener">The Admissible-Prescribable Conjecture</a></h3>
+      <span class="tag math">Math</span>
+    </div>
+    <div class="meta">arXiv:2612.02152 · math.AG/math.AT · submitted Dec 1–2, 2026</div>
+    <p class="summary">A fully human result in the same window: the paper develops a unified framework for admissible-prescribable-type problems and uses it to resolve the remaining open cases of the topological AP-conjecture, showing it fails outside the cases already known. Useful as a reminder that ordinary, unassisted proof-production continues at its normal pace even in a week when AI-adjacent math claims dominate the news.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.02152" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>A batch of pure-math preprints from this week's listings</h3>
+      <span class="tag math">Math</span>
+    </div>
+    <div class="meta">arXiv:2612.01707, 2612.01096, 2612.00986 · math.NT / math.CO / math.OC · submitted Dec 1–2, 2026</div>
+    <p class="summary">Three smaller items worth a pointer: "Weighted digit sums and generalised Takagi functions" (2612.01707) extends the classical, famously nowhere-differentiable Takagi function to weighted digit-sum constructions and studies their fractal and number-theoretic structure; "Centered Bernoulli–Barnes Coordinates and Sign Transitions for Higher-Dimensional Reeve Simplices" (2612.01096) works out combinatorial coordinate systems for a classical family of lattice simplices used as counterexamples in integer-point-counting problems; and "The instance-dependent price of certified Lipschitz optimization" (2612.00986) proves a Bachoc-style conjecture characterizing exactly how much slower certified (vs. heuristic) Lipschitz optimization has to be on a per-instance basis. None individually headline-grabbing, but a reasonable snapshot of what ordinary math output looks like this week.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.01707" target="_blank" rel="noopener">Read papers →</a>
+  </div>
+
+</section>
+
+<section class="group" id="ml-papers">
+  <h2>ML/AI Papers</h2>
+  <p class="group-desc">A cluster of papers submitted right at the start of December pushes back on sloppy intuitions in two currently-fashionable areas: what RL post-training actually teaches reasoning models, and whether agents can be trusted to track why they made a decision, not just what they decided.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.00364" target="_blank" rel="noopener">Separating Base-Model and RL Contributions to Math Reasoning Gains</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.00364 · submitted Dec 1, 2026</div>
+    <p class="summary">Asks a question that's been more assumed than tested: when RL post-training improves a model's math reasoning, is it teaching genuinely new skills or mostly just telling the model which of its existing, already-present behaviors to prefer? By inserting the RL-trained model's tokens at exactly the points where it disagrees with the base model, the authors find most of the accuracy gain is recoverable from the base model's own latent competence — the base model usually "knew" the right move already. That's a meaningfully different causal story than the one implicit in most RL-for-reasoning papers, and has real implications for where compute is best spent: on better RL, or on better base-model pretraining.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.00364" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.00761" target="_blank" rel="noopener">Knowing Without Saying: How Contextual Evidence Survives but Fails to Surface in Transformers</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.00761 · NeurIPS 2026 · submitted Dec 1, 2026</div>
+    <p class="summary">Through layer-by-layer probing in multi-hop question-answering, the authors show that transformers often represent the context-supported (correct) answer clearly in their middle layers, then actively suppress it in favor of a parametric-memory answer by the final layers — a "late-layer reversal" that means the model briefly "knows" the right answer internally and talks itself out of it before generation. That reframes a lot of knowledge-conflict and hallucination research: the failure isn't that the model fails to encode the evidence, it's that the generation pathway doesn't trust what it already encoded. Interventions aimed at the final layers, rather than earlier representation quality, look like the more promising target.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.00761" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.01503" target="_blank" rel="noopener">DC-Bench: Does Agent Memory Keep What Decisions Depend On?</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.01503 · submitted Dec 1, 2026</div>
+    <p class="summary">Introduces an 800-trajectory-pair benchmark across eight domains (web, desktop, mobile, tool use) that specifically tests whether an agent's memory retains the causal basis of a past decision, not just a description of what happened — a sharper bar than most existing agent-memory evals. The twelve existing methods the authors test (rule-based history, in-context memory, external memory stores) all top out well under 60% accuracy on the harder tier; their own training-free baseline, DC-Ledger, does meaningfully better but still falls short of 40% on the hardest tier. The gap is the real finding: current agent memory approaches mostly store what happened, not why it mattered for the next decision.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.01503" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.02014" target="_blank" rel="noopener">Beyond Reweighting: Architectural Post-Training for Reasoning LLMs</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.02014 · submitted Dec 2, 2026</div>
+    <p class="summary">Most reasoning-model post-training either reweights the base model's parameters or tunes the scaffolding around it, while leaving the chain-of-thought generation mechanism itself untouched. This paper instead attaches a dedicated decision head so the model can emit probabilities over a small action set directly, skipping explicit chain-of-thought for cases where it's unnecessary overhead. Evaluated on wall-clock time and token usage, including on SWE-bench Verified, the architectural change is a genuinely different lever from the reasoning-efficiency literature's usual knobs (shorter CoT, early stopping, compaction), and worth watching for whether it composes with those.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.02014" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Three quick hits from early December's listings</h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.01097, 2612.01015, 2612.00984 · submitted Dec 1, 2026</div>
+    <p class="summary"><em>When Is Information Seeking Enough?</em> (2612.01097) gives text-only LLM agents answering visual questions a training-free stopping rule — check whether two independent samples agree before querying a vision-language model again — and reports it beats prior decoupled frameworks across 17 comparisons, cutting unnecessary queries without hurting accuracy. The diffusion-model paper behind the name <em>Boltz-Perturb</em> (2612.01015) tackles a real nuisance in AlphaFold3-style co-folding models: they tend to produce low-diversity outputs that quietly miss the correct small-molecule binding mode, and this fixes it with a training-free, time-annealed noise injection into the model's own conditioning signal at inference time — no retraining needed. And a resource-efficient cloud-assisted vision-language-action model (2612.00984) reports a 91% success rate on LIBERO-Long even when a robot queries its cloud-hosted policy only once per second, which matters for any real deployment where network latency isn't negotiable.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.01097" target="_blank" rel="noopener">Read papers →</a>
+  </div>
+
+</section>
+
+<section class="group" id="blog-posts">
+  <h2>Independent Blog Posts</h2>
+  <p class="group-desc">Research-lab blogs were quiet this week (nothing substantive turned up from Anthropic, OpenAI, DeepMind, Meta FAIR, or BAIR beyond the Riemann/Nagata stories already covered above as math papers), so this section is a single carry-over item from just before our window that wasn't covered last time.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Pre-training is (still) not plateauing</h3>
+      <span class="tag blog">Blog</span>
+    </div>
+    <div class="meta">Sebastian Raschka · Nov 22, 2026</div>
+    <p class="summary">A short "Quick Note" piece looking at OpenAI's own published measurements of next-token-prediction loss on held-out code, tracked across base model generations from GPT-4 through GPT-4.5 and beyond. The headline point is simple but worth having confirmed with real numbers rather than vibes: scaling-driven pretraining improvements on held-out loss haven't visibly plateaued, contrary to a recurring narrative in AI commentary that pretraining has "hit a wall" and all the remaining gains are coming from post-training and inference-time compute. Useful as a sanity check the next time someone asserts pretraining is dead. Published just before our strict 7-day window and not covered in the previous digest, so included here as still-fresh.</p>
+    <a class="readlink" href="https://sebastianraschka.com/blog/2026/pretraining-is-still-not-plateauing.html" target="_blank" rel="noopener">Read post →</a>
+  </div>
+
+</section>
+
+<footer>
+  Curated automatically from arXiv, research lab blogs, and independent ML/math writers. Compiled Dec 3, 2026. As in recent weeks, this environment's network policy blocked direct fetches to arxiv.org, huggingface.co, quantamagazine.org, simonwillison.net, sebastianraschka.com, bair.berkeley.edu, ai.meta.com, deepmind.google, papers.cool, and alphaxiv.org this run (only anthropic.com, github.com, and raw.githubusercontent.com resolved directly), so every item here was assembled via web-search cross-referencing rather than a direct read of the primary source — treat paper summaries as built from abstracts and secondary coverage, not full-text review. The search index also lagged badly for the exact Nov 26–Dec 2 date range on most queries; a handful of direct-ID lookups (arXiv's 2612.* prefix) eventually surfaced genuine Dec 1–2 submissions, which is what most of this week's ML/AI and Math sections are built from. We found nothing substantive and dated within the window from OpenAI, Google DeepMind, Meta FAIR, or BAIR's own blogs, so those are omitted rather than filled with unverified or stale material. The lead math item — the dueling Riemann Hypothesis claims from November 20 — technically predates our 7-day window, but we're including it because it was missed by last week's digest entirely and the formal rebuttals to both claims only appeared through Nov 20–24, with no resolution as of this writing; we'd rather flag a known gap late than pretend it didn't happen.
+</footer>
+
+</div>
+</body>
+</html>

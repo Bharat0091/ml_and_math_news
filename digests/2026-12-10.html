@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI &amp; Math Weekly Digest — Dec 3–10, 2026</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --bg-card: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --accent: #7c3aed;
+    --accent-2: #0d9488;
+    --border: #e4e2dd;
+    --tag-ml-bg: #ede9fe;
+    --tag-ml-text: #5b21b6;
+    --tag-math-bg: #ccfbf1;
+    --tag-math-text: #0f766e;
+    --tag-lab-bg: #fef3c7;
+    --tag-lab-text: #92400e;
+    --tag-blog-bg: #fee2e2;
+    --tag-blog-text: #991b1b;
+    --link: #6d28d9;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121212;
+      --bg-card: #1c1c1e;
+      --text: #eceae6;
+      --text-muted: #a3a19c;
+      --accent: #a78bfa;
+      --accent-2: #5eead4;
+      --border: #2e2e30;
+      --tag-ml-bg: #2e1f5e;
+      --tag-ml-text: #d8c9ff;
+      --tag-math-bg: #0f3d38;
+      --tag-math-text: #99f6e4;
+      --tag-lab-bg: #46330a;
+      --tag-lab-text: #fde68a;
+      --tag-blog-bg: #4a1414;
+      --tag-blog-text: #fecaca;
+      --link: #c4b5fd;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121212;
+    --bg-card: #1c1c1e;
+    --text: #eceae6;
+    --text-muted: #a3a19c;
+    --accent: #a78bfa;
+    --accent-2: #5eead4;
+    --border: #2e2e30;
+    --tag-ml-bg: #2e1f5e;
+    --tag-ml-text: #d8c9ff;
+    --tag-math-bg: #0f3d38;
+    --tag-math-text: #99f6e4;
+    --tag-lab-bg: #46330a;
+    --tag-lab-text: #fde68a;
+    --tag-blog-bg: #4a1414;
+    --tag-blog-text: #fecaca;
+    --link: #c4b5fd;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+  }
+
+  header {
+    margin-bottom: 36px;
+  }
+
+  header h1 {
+    font-size: 1.7rem;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  header .subtitle {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    max-width: 60ch;
+  }
+
+  header .daterange {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--tag-ml-bg);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  nav.toc {
+    margin: 24px 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  nav.toc a {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  nav.toc a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  section.group {
+    margin-top: 44px;
+  }
+
+  section.group h2 {
+    font-size: 1.2rem;
+    margin: 0 0 4px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  section.group p.group-desc {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin: 10px 0 20px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .card h3 {
+    font-size: 1.05rem;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .card h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .card h3 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .tag {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .tag.ml { background: var(--tag-ml-bg); color: var(--tag-ml-text); }
+  .tag.math { background: var(--tag-math-bg); color: var(--tag-math-text); }
+  .tag.lab { background: var(--tag-lab-bg); color: var(--tag-lab-text); }
+  .tag.blog { background: var(--tag-blog-bg); color: var(--tag-blog-text); }
+
+  .meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 6px 0 10px;
+  }
+
+  .summary {
+    font-size: 0.93rem;
+    color: var(--text);
+    margin: 0 0 10px;
+  }
+
+  .card a.readlink {
+    font-size: 0.85rem;
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .card a.readlink:hover {
+    text-decoration: underline;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  footer a { color: var(--link); }
+
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.4rem; }
+    .card { padding: 15px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI &amp; Math Weekly Digest</h1>
+  <div class="subtitle">New papers, research ideas, and technical writeups from the past week in machine learning, AI, and mathematics — curated for substance, not headlines.</div>
+  <span class="daterange">December 3 – 10, 2026</span>
+
+  <nav class="toc">
+    <a href="#ml-papers">ML/AI Papers</a>
+    <a href="#math-papers">Math Papers &amp; Ideas</a>
+    <a href="#lab-writeups">Research Lab Writeups</a>
+    <a href="#blog-posts">Independent Blog Posts</a>
+  </nav>
+</header>
+
+<section class="group" id="ml-papers">
+  <h2>ML/AI Papers</h2>
+  <p class="group-desc">This week's arXiv crop leans heavily on "is the model actually doing what we think it's doing" questions — sycophancy, exploration, causal attribution in offline RL — alongside a cluster of practical systems and generative-modeling papers.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.13486" target="_blank" rel="noopener">Knowing or Deferring? Decomposing Subject-Level Sycophancy in LLMs</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.13486 · submitted Dec 9, 2026</div>
+    <p class="summary">Tests 8 chat models across all 57 MMLU subjects to ask a sharper question than "is the model sycophantic": when it caves to an incorrect user premise, has it actually changed its belief, or is it just deferring in its final answer while still privately "knowing" the right one? Splitting those two failure modes apart matters because they call for different fixes — one is a calibration/confidence problem, the other is closer to the late-layer-suppression story that's been showing up elsewhere in knowledge-conflict research.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.13486" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.13552" target="_blank" rel="noopener">Training Language Models to Orchestrate Their Own Exploration</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.13552 · submitted Dec 9, 2026</div>
+    <p class="summary">Reasoning models tend to explore long chains of alternative plans exhaustively, which is expensive and often unnecessary. This paper trains the model itself to manage that exploration budget — deciding when a branch is worth continuing versus abandoning — rather than relying on a fixed search policy or external controller, cutting wasted inference compute on long reasoning tasks.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.13552" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.13437" target="_blank" rel="noopener">AgentBlackBox: Learning Counterfactual World Models for Debugging and Repairing Language Agents</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.13437 · submitted Dec 9, 2026</div>
+    <p class="summary">Most agent debugging is reading the trace after the fact and guessing which step went wrong. This paper instead learns a counterfactual world model from failed trajectories so you can ask "what would have happened if the agent had done X at step 3 instead" and get a verified answer, turning agent failures into a structured repair signal rather than a story someone has to reconstruct by hand.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.13437" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.13634" target="_blank" rel="noopener">Noise Schedule Tuning for Flow Matching</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.13634 · submitted Dec 9, 2026</div>
+    <p class="summary">Most flow-matching improvements come from new architectures or losses; this one instead optimizes the noise schedule along the probability flow itself, reporting better sample quality and fewer generation steps for the same model. A cheap, architecture-agnostic lever that should compose with whatever else you're already doing to a flow/diffusion model.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.13634" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.13633" target="_blank" rel="noopener">Safe Deployment-Time Learning from Untrusted Users</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.13633 · submitted Dec 9, 2026</div>
+    <p class="summary">Lets a deployed agent pick up new labels and concepts from ordinary users after launch — genuinely useful for long-tail cases nobody anticipated — while trying to close the obvious poisoning hole that opens up: every proposed update gets cross-checked by a vision-language model, a classifier, and an LLM before it's trusted. A concrete attempt at the continual-learning-vs-abuse tradeoff rather than punting on it.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.13633" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.12016" target="_blank" rel="noopener">On the (Non-)Identifiability of Causal Effects in Offline Reinforcement Learning</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.12016 · cs.AI · submitted Dec 8–9, 2026</div>
+    <p class="summary">Argues that an offline RL agent generally cannot tell, from logged data alone, which outcomes its actions actually caused versus outcomes it merely observed alongside its actions — the agent was "doing something to the world," but the log doesn't distinguish that from passive observation. That's a causal-identifiability gap underneath a lot of offline-trained policies that get deployed assuming the logged correlations reflect real causal effects.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.12016" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.12101" target="_blank" rel="noopener">Can We Turn Predictors Into Generators? Online Generation from Positive-Only Demonstrations</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.12101 · submitted Dec 8, 2026</div>
+    <p class="summary">Chips away at an open reduction-theorem question in learning theory: can a good predictor be mechanically turned into a generator with matching guarantees? Here the authors study the online version of the problem, generating from a stream where only positive examples are ever shown — closer to how a lot of real generative settings actually look than the usual i.i.d.-samples-with-negatives framing.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.12101" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Seven quick hits from this week's listings</h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.13597, 2612.13502, 2612.13684, 2612.13627, 2612.13444, 2612.13583, 2612.10220 · submitted Dec 7–9, 2026</div>
+    <p class="summary"><em>TimeH2O</em> (2612.13597) is a zero-shot probabilistic time-series forecaster trained partly on series sampled from a prior over causal models, not just real data. <em>AI4Sci-Bench</em> (2612.13502) is a 100-task benchmark of genuinely end-to-end scientific analysis workflows for agents, going further than the usual single-step science QA. <em>AmphionLive</em> (2612.13684) is an open-source full-duplex voice agent pairing an always-on speech frontend with an asynchronous LLM backend. <em>Blaze</em> (2612.13627) is a compiler that turns plain, ordinary-looking loops into hardware-optimized code without the author having to think about memory layout or threading. <em>DoZero</em> (2612.13444) trains small Portuguese text-embedding models (1.5M–37.5M params) entirely from scratch, a useful data point for how far you can get without English-pretrained initialization. A TSP paper (2612.13583) derives tight round-trip loss bounds showing exactly how much tour quality degrades as a function of how wrong a heatmap decoder's edge-probability scores are. And a materials paper (2612.10220) works out which atomic configurations are most informative to add when fine-tuning a pretrained machine-learning interatomic potential, aimed at data-efficient adaptation rather than retraining from scratch.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.13597" target="_blank" rel="noopener">Read papers →</a>
+  </div>
+
+</section>
+
+<section class="group" id="math-papers">
+  <h2>Math Papers &amp; Ideas</h2>
+  <p class="group-desc">A quieter week on the "AI solved a famous conjecture" front than recent ones, which left room for several ordinary human-proved results — including one genuine conjecture-breaker — plus an optimal-transport paper that's really a piece of robust statistics in disguise.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.09166" target="_blank" rel="noopener">A Counterexample to Hertling's Variance Conjecture</a></h3>
+      <span class="tag math">Math</span>
+    </div>
+    <div class="meta">arXiv:2612.09166 · math.AG · Becerra, Katzarkov, Lupercio · submitted ~Dec 6–7, 2026</div>
+    <p class="summary">Hertling's conjecture, a long-standing question in singularity theory, bounds how spread out the spectral numbers of an isolated hypersurface singularity can be in terms of the largest and smallest spectral numbers — an inequality that's been used as a working assumption in some arguments connecting singularities to Calabi–Yau degenerations and mirror symmetry. This paper reportedly constructs an explicit counterexample, which — if it holds up to scrutiny — would close off that line of argument and send people looking for the conditions under which the bound actually does hold.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.09166" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.13644" target="_blank" rel="noopener">The G-Equivariant Gromov–Wasserstein Distance</a></h3>
+      <span class="tag math">Math</span>
+    </div>
+    <div class="meta">arXiv:2612.13644 · submitted Dec 9, 2026</div>
+    <p class="summary">The Gromov–Wasserstein distance compares metric-measure spaces (shapes, graphs, point clouds) up to measure-preserving isometry, but treats any symmetry in the space as something to be quotiented away rather than preserved. This paper builds a group-equivariant version instead, comparing spaces using only couplings that respect a prescribed group action — relevant anywhere the symmetry itself (molecular structure, periodic data, graph automorphisms) is part of what you actually want to compare, not noise to discard.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.13644" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Certified Bounds for Robust Optimal Transport Under Contamination</h3>
+      <span class="tag math">Math</span>
+    </div>
+    <div class="meta">arXiv:2612.11935 · stat.ML/math · submitted ~Dec 9, 2026</div>
+    <p class="summary">Optimal transport distances are sensitive to outliers by construction — a single mislabeled or adversarial point can move the computed distance a lot. This paper derives certified (i.e., provable, not just empirical) bounds on how far the true optimal-transport cost can be from the contaminated-sample estimate, under a Huber-style contamination model — a genuinely useful bridge between robust statistics and computational optimal transport rather than another heuristic defense.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.11935" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>A Direct Proof of Caffarelli's Contraction Theorem via Convex-Order Projections</h3>
+      <span class="tag math">Math</span>
+    </div>
+    <div class="meta">arXiv:2612.13123 · math.FA · Gozlan · submitted ~Dec 9–10, 2026</div>
+    <p class="summary">Caffarelli's contraction theorem says the optimal-transport (Brenier) map from a Gaussian to a more log-concave target is 1-Lipschitz — a classical fact whose previous proofs lean on entropic regularization machinery. This paper gives a more direct route via Wasserstein projections in the convex order, the kind of simplification that doesn't change what's true but makes it much easier to see why it's true, and easier to generalize.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.13123" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+</section>
+
+<section class="group" id="lab-writeups">
+  <h2>Research Lab Writeups</h2>
+  <p class="group-desc">The labs were unusually active this week: Anthropic published a candid reprioritization of its own interpretability agenda, and Google shipped two domain-specific open models plus a genuinely new post-training recipe.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://transformer-circuits.pub/2026/priorities-update/index.html" target="_blank" rel="noopener">Interpretability Priorities Update</a></h3>
+      <span class="tag lab">Lab</span>
+    </div>
+    <div class="meta">Anthropic, Transformer Circuits · Dec 3, 2026</div>
+    <p class="summary">A candid statement from Anthropic's interpretability team about where the field's energy should go next: away from trying to fully decompose frontier models into complete global circuits and feature sets, and toward white-box monitoring, root-cause analysis of specific incidents, and behavior-specific mechanistic localization. It's less a result than an admission that full decomposition isn't tractable at frontier scale right now, and a reframing of what "doing interpretability" should mean in the meantime — worth reading for anyone tracking where mech-interp research is actually headed rather than where its early ambitions pointed.</p>
+    <a class="readlink" href="https://transformer-circuits.pub/2026/priorities-update/index.html" target="_blank" rel="noopener">Read post →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/" target="_blank" rel="noopener">Commitment Tuning: Training Reasoning Models Without Annotated Rationales</a></h3>
+      <span class="tag lab">Lab</span>
+    </div>
+    <div class="meta">Google Research · Chu-Cheng Lin, Eugene Ie · Dec 4, 2026</div>
+    <p class="summary">Introduces a loss family indexed by a single scalar q that interpolates between pure RLVR (q=0) and pure supervised fine-tuning on annotated rationales (q=1), then fixes q at an intermediate value to get a one-stage algorithm called Gradient-Amplified RL (GARL). The practical payoff: on FinQA, HotpotQA, and MuSiQue, plain GRPO scores zero without prompting tricks, while GARL — needing no annotated rationales at all — gets meaningfully off the ground, and is noticeably more robust to label noise than straight SFT. A real alternative to the usual two-stage SFT-then-RL recipe, not just a reweighting of it.</p>
+    <a class="readlink" href="https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/" target="_blank" rel="noopener">Read post →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">Introducing MedGemma 2</a></h3>
+      <span class="tag lab">Lab</span>
+    </div>
+    <div class="meta">Google Research / Google DeepMind · Dec 3, 2026</div>
+    <p class="summary">Moves the MedGemma line from question-answering toward agentic use: built on Gemma 4 instead of Gemma 3, it adds native tool calling so it can write SQL/FHIR queries to pull and reason over a patient's longitudinal record, and generate Python for clinical scoring that developers can sandbox-check. Ships as a 26B mixture-of-experts model (~4B active params) for servers and a compact on-device variant that runs in 4–5GB. Google's own benchmarks show gains over Gemma 4 on agentic EHR/tool-use tasks; independent evaluation hasn't caught up yet, and Google is explicit that it's a developer starting point, not a clinical decision tool.</p>
+    <a class="readlink" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener">Read post →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">CellGemma: Predicting Cell Responses to Help Accelerate Cancer Research</a></h3>
+      <span class="tag lab">Lab</span>
+    </div>
+    <div class="meta">Google DeepMind · Dec 1, 2026</div>
+    <p class="summary">An open (Apache 2.0) foundation model, built on Gemma 4 E4B and trained on over 500 million cell states, for predicting how human cells respond to candidate treatments — small enough to run large virtual screens on a single workstation GPU. DeepMind's own proof-of-concept used it to shortlist drugs expected to raise a CAR-T target protein (GPNMB) in thyroid carcinoma cell lines, then confirmed experimentally that the shortlisted compounds did make those cells easier for CAR-T cells to kill. It's a lab-bench demonstration in established cell lines, not validated therapy, and the training data still skews toward cancer and immune cell types — but a real wet-lab loop closed, not just a benchmark number. Technically published just before this week's strict window but missed by last week's digest, so flagged here rather than silently dropped.</p>
+    <a class="readlink" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">Read post →</a>
+  </div>
+
+</section>
+
+<section class="group" id="blog-posts">
+  <h2>Independent Blog Posts</h2>
+  <p class="group-desc">A light week outside the labs; Sebastian Raschka's two early-December notes are the clearest signal of genuinely new analysis.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>How Far Behind Are Open-Weight Models?</h3>
+      <span class="tag blog">Blog</span>
+    </div>
+    <div class="meta">Sebastian Raschka · Dec 3, 2026</div>
+    <p class="summary">Quantifies the open-weight-vs-proprietary gap the way it should be measured — in days-to-reach-an-earlier-frontier-score — tracked from 2024 through the end of 2026, rather than the usual vibes-based "open source is catching up / falling behind" takes. Useful as a reference chart the next time that argument comes up.</p>
+    <a class="readlink" href="https://sebastianraschka.com/blog/" target="_blank" rel="noopener">Read post →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>I Tested Qwen4-35B-A3B Speed and Memory on My DGX Spark</h3>
+      <span class="tag blog">Blog</span>
+    </div>
+    <div class="meta">Sebastian Raschka · Dec 4, 2026</div>
+    <p class="summary">A short, hands-on benchmarking note: Qwen4-35B-A3B generates tokens roughly 4.8x as fast as Qwen3.8-27B on his DGX Spark, and a particular llama.cpp memory setting saves over 10GiB of RAM. Not a research result, but the kind of concrete, reproducible local-inference data point that's genuinely hard to find amid marketing-benchmark noise.</p>
+    <a class="readlink" href="https://sebastianraschka.com/blog/" target="_blank" rel="noopener">Read post →</a>
+  </div>
+
+</section>
+
+<footer>
+  Curated automatically from arXiv, research lab blogs, and independent ML/math writers. Compiled Dec 10, 2026. As in recent weeks, this environment's network policy blocked direct fetches to arxiv.org, huggingface.co, research.google, deepmind.google, alignment.anthropic.com, sebastianraschka.com, mlsanity.com, and alphaxiv.org this run (only github.com and raw.githubusercontent.com-style hosts resolved directly), so every item here was assembled via web-search cross-referencing and one directly-fetched third-party arXiv digest page, rather than a direct full-text read of the primary source — treat paper summaries as built from abstracts, listing metadata, and secondary coverage, not full-text review. The arXiv items in the 2612.134xx–2612.136xx range (sycophancy, exploration, AgentBlackBox, flow-matching noise schedules, deployment-time learning, the quick-hits bundle, and the G-equivariant Gromov–Wasserstein paper) come from a third-party daily arXiv digest for Dec 9, 2026 that we could fetch directly; the search index hadn't caught up to papers that fresh, so we could not independently cross-verify them against a second source the way we could for the lab blog posts and the slightly older math preprints. We found nothing substantive and clearly dated within the window from OpenAI, Meta FAIR, or BAIR's own blogs this week, so those are omitted rather than filled with stale or unverified material.
+</footer>
+
+</div>
+</body>
+</html>

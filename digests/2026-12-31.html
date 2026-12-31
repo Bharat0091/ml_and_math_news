@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI &amp; Math Weekly Digest — Dec 24–31, 2026</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --bg-card: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --accent: #7c3aed;
+    --accent-2: #0d9488;
+    --border: #e4e2dd;
+    --tag-ml-bg: #ede9fe;
+    --tag-ml-text: #5b21b6;
+    --tag-math-bg: #ccfbf1;
+    --tag-math-text: #0f766e;
+    --tag-lab-bg: #fef3c7;
+    --tag-lab-text: #92400e;
+    --tag-blog-bg: #fee2e2;
+    --tag-blog-text: #991b1b;
+    --link: #6d28d9;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121212;
+      --bg-card: #1c1c1e;
+      --text: #eceae6;
+      --text-muted: #a3a19c;
+      --accent: #a78bfa;
+      --accent-2: #5eead4;
+      --border: #2e2e30;
+      --tag-ml-bg: #2e1f5e;
+      --tag-ml-text: #d8c9ff;
+      --tag-math-bg: #0f3d38;
+      --tag-math-text: #99f6e4;
+      --tag-lab-bg: #46330a;
+      --tag-lab-text: #fde68a;
+      --tag-blog-bg: #4a1414;
+      --tag-blog-text: #fecaca;
+      --link: #c4b5fd;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121212;
+    --bg-card: #1c1c1e;
+    --text: #eceae6;
+    --text-muted: #a3a19c;
+    --accent: #a78bfa;
+    --accent-2: #5eead4;
+    --border: #2e2e30;
+    --tag-ml-bg: #2e1f5e;
+    --tag-ml-text: #d8c9ff;
+    --tag-math-bg: #0f3d38;
+    --tag-math-text: #99f6e4;
+    --tag-lab-bg: #46330a;
+    --tag-lab-text: #fde68a;
+    --tag-blog-bg: #4a1414;
+    --tag-blog-text: #fecaca;
+    --link: #c4b5fd;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+  }
+
+  header {
+    margin-bottom: 36px;
+  }
+
+  header h1 {
+    font-size: 1.7rem;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  header .subtitle {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    max-width: 60ch;
+  }
+
+  header .daterange {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--tag-ml-bg);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  nav.toc {
+    margin: 24px 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  nav.toc a {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  nav.toc a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  section.group {
+    margin-top: 44px;
+  }
+
+  section.group h2 {
+    font-size: 1.2rem;
+    margin: 0 0 4px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  section.group p.group-desc {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin: 10px 0 20px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .card h3 {
+    font-size: 1.05rem;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .card h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .card h3 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .tag {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .tag.ml { background: var(--tag-ml-bg); color: var(--tag-ml-text); }
+  .tag.math { background: var(--tag-math-bg); color: var(--tag-math-text); }
+  .tag.lab { background: var(--tag-lab-bg); color: var(--tag-lab-text); }
+  .tag.blog { background: var(--tag-blog-bg); color: var(--tag-blog-text); }
+
+  .meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 6px 0 10px;
+  }
+
+  .summary {
+    font-size: 0.93rem;
+    color: var(--text);
+    margin: 0 0 10px;
+  }
+
+  .card a.readlink {
+    font-size: 0.85rem;
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .card a.readlink:hover {
+    text-decoration: underline;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  footer a { color: var(--link); }
+
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.4rem; }
+    .card { padding: 15px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI &amp; Math Weekly Digest</h1>
+  <div class="subtitle">New papers, research ideas, and technical writeups from the past week in machine learning, AI, and mathematics — curated for substance, not headlines.</div>
+  <span class="daterange">December 24 – 31, 2026</span>
+
+  <nav class="toc">
+    <a href="#ml-papers">ML/AI Papers</a>
+    <a href="#math-papers">Math Papers &amp; Ideas</a>
+    <a href="#lab-writeups">Research Lab Writeups</a>
+  </nav>
+</header>
+
+<section class="group" id="ml-papers">
+  <h2>ML/AI Papers</h2>
+  <p class="group-desc">A holiday-week arXiv was dominated by one single, striking idea: agent systems that outlive the individual agent running them, whether the goal is a months-long open research question, a multi-objective prompt search, or a coding agent deciding when a memory is worth the risk of using at all.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.41435" target="_blank" rel="noopener">Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.41435 · Guanlin Mo, Kangke Cheng, Hu Ding · Dec 24, 2026</div>
+    <p class="summary">The core bet here is architectural rather than algorithmic: instead of one long-running agent, Ramulus stores each research line in a program-maintained tree of claims that lives outside any individual agent, so a research campaign can be picked up by a fresh agent instance and keep going. As a demonstration rather than a toy benchmark, the system is reported to have determined the exact worst-case stretch factor of planar Delaunay triangulations — a problem open for nearly four decades, where the best prior bounds were 1.5932 from below and 1.5949 from above — pinning the value at roughly 1.5934986. The authors are upfront that they've only shown isolated beginning/middle/end stages on separate questions so far, not one continuous line from first idea to closure, which is the harder claim this architecture is actually trying to support.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.41435" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.41428" target="_blank" rel="noopener">MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.41428 · Shabnam Hassani, Amin Nikanjam, Soroosh Shahtalebi · Dec 24, 2026</div>
+    <p class="summary">GEPA-style prompt optimization — using execution feedback to reflect on failures and rewrite instructions — normally collapses accuracy and cost into one scalar score to pick a winner. MO-GEPA instead keeps a diversity-aware archive of genuinely different accuracy/cost trade-offs, rejecting candidates that are dominated or too similar to one already kept. The payoff is practical: the archive holds 36% fewer prompts than a full candidate-pool front while keeping 99.2% of its hypervolume, a meaningfully cheaper way to end up with a real menu of options rather than one single "best" prompt. It's a more honest treatment of the fact that "best prompt" is usually a trade-off question, not a single number — though the paper's own comparisons show it isn't uniformly better than a naive scalarized baseline, just different.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.41428" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.41406" target="_blank" rel="noopener">Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss</a></h3>
+      <span class="tag ml">ML/AI</span>
+    </div>
+    <div class="meta">arXiv:2612.41406 · Mehmet Iscan · Dec 24, 2026</div>
+    <p class="summary">Giving a coding agent access to memory of past attempts sounds strictly helpful, but it can just as easily anchor the agent on a bad prior solution. This paper's fix is almost comically simple and well-argued: the agent first tries with no memory at all, and only if every attempt fails does it get one stored record, in an otherwise clean context, for a single final try — kept only if that try actually passes the tests. That "last place" placement caps how much damage memory can do while still capturing its upside, reporting a net gain of about 0.46 solved functions per failed attempt. It's a useful reminder that "give the agent more context" is a design decision with a failure mode, not a free lunch.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.41406" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+</section>
+
+<section class="group" id="math-papers">
+  <h2>Math Papers &amp; Ideas</h2>
+  <p class="group-desc">Two conjecture-closing results from opposite corners of math this week — one in convex geometry, resolved by two human authors the old-fashioned way, the other in algebraic combinatorics — a reminder that plenty of math is still getting done without an AI byline, even in a year when that's become the exception worth mentioning.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.43894" target="_blank" rel="noopener">Proof of the Pólya–Szegő Capacity-Area Conjecture</a></h3>
+      <span class="tag math">Math</span>
+    </div>
+    <div class="meta">arXiv:2612.43894 · Daguang Chen, Hao Liu · Dec 24, 2026</div>
+    <p class="summary">Resolves a classical conjecture of Pólya and Szegő relating the electrostatic capacity and surface area of compact convex sets in three-dimensional space — a question that has drawn a steady trickle of partial-progress papers throughout 2026 (several logged in recent editions of this digest) without a full resolution for general convex bodies. The paper also reports a quantitative strengthening involving volume, not just the qualitative inequality. Worth flagging precisely because it's an ordinary, two-author, human-derived proof landing in a year where "proof" in math coverage increasingly means something AI-generated and unrefereed.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.43894" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://arxiv.org/abs/2612.45713" target="_blank" rel="noopener">A Proof of the Lewis-Reiner-Stanton Conjectures</a></h3>
+      <span class="tag math">Math</span>
+    </div>
+    <div class="meta">arXiv:2612.45713 · Le Minh Ha, Nguyen Dang Ho Hai · Dec 29, 2026</div>
+    <p class="summary">Settles a set of conjectures about Hilbert series associated with parabolic subgroups, extending an already-refined version of the conjecture from the specific setting it was known in to the invariant space of each parabolic subgroup individually. It's a fairly technical corner of algebraic combinatorics, but closing out a named, decades-old conjecture family in one paper — rather than chipping away at special cases — is the kind of result that tends to get cited for a long time afterward.</p>
+    <a class="readlink" href="https://arxiv.org/abs/2612.45713" target="_blank" rel="noopener">Read paper →</a>
+  </div>
+
+</section>
+
+<section class="group" id="lab-writeups">
+  <h2>Research Lab Writeups</h2>
+  <p class="group-desc">Two very different kinds of "look inside the lab" writing this week: OpenAI updating its own numeric scorecard for how fast AI is accelerating its research, and Anthropic's interpretability team publishing the kind of unpolished, in-progress notes that normally never leave an internal lab meeting.</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://openai.com/index/research-acceleration-jagged-frontier/" target="_blank" rel="noopener">Research Acceleration: The Jagged Frontier (December update)</a></h3>
+      <span class="tag lab">Lab</span>
+    </div>
+    <div class="meta">OpenAI · Dec 23, 2026</div>
+    <p class="summary">An update to OpenAI's running report on how much AI is accelerating its own research, adding seven previously undisclosed internal models to its aggregate capability index (OECI) and reporting that the top score rose 22.3 points over 2026, versus 9.4 points in 2025. The report's own framing is more measured than the headline number: uplift is "jagged" rather than uniform, and humans remain a core part of the research loop rather than being automated out of it. Worth reading skeptically on the year-over-year comparison — one outside analysis points out the 2026 figure only runs through December 1, so the update can't actually show whether the pace of acceleration changed in the back half of the month.</p>
+    <a class="readlink" href="https://openai.com/index/research-acceleration-jagged-frontier/" target="_blank" rel="noopener">Read report →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://transformer-circuits.pub/2026/december-update/" target="_blank" rel="noopener">Circuits Updates — December 2026</a></h3>
+      <span class="tag lab">Lab</span>
+    </div>
+    <div class="meta">Anthropic, Transformer Circuits Thread · December 2026</div>
+    <p class="summary">The interpretability team's monthly batch of deliberately preliminary, lab-notebook-style notes. The lead item, from an Anthropic Fellows project led by Marco Bazzani and Dan Mossing, improves "natural language autoencoders" — models that generate plain-English explanations of what a model's internal activations represent — by having them read across many layers and pool preceding context rather than looking at one layer in isolation. The reported upshot is explanations that are more sensitive to subtle textual detail and, notably, less prone to confabulating a plausible-sounding but wrong explanation. It's a smaller, rougher update than a typical Anthropic research post, which is rather the point of the format: showing work in progress rather than a finished result.</p>
+    <a class="readlink" href="https://transformer-circuits.pub/2026/december-update/" target="_blank" rel="noopener">Read update →</a>
+  </div>
+
+</section>
+
+<footer>
+  Curated automatically from arXiv, research lab blogs, and independent ML/math writers. Compiled Dec 31, 2026. As in recent weeks, this environment's network policy blocked direct fetches to arxiv.org, quantamagazine.org, openai.com, simonwillison.net, huggingface.co, alphaxiv.org, papers.cool, deepmind.google, research.google, sebastianraschka.com, bair.berkeley.edu, gwern.net, lilianweng.github.io, and alignment.anthropic.com this run (anthropic.com/news was reachable directly). A request to add these hosts to the environment's network allowlist was made but requires a person's approval, which isn't available during an unattended scheduled run — so, as before, every item here was assembled via web-search cross-referencing of secondary coverage, abstract mirrors (alphaxiv.org, papers.cool, deeplearn.org via search snippets) and arXiv abstract-page text rather than a direct full-text read of the primary source. Treat summaries as built from abstracts and secondary write-ups, not full-text review. We looked specifically for new items from Lil'Log, Gwern, Terence Tao's "What's New," Sebastian Raschka's blog, Simon Willison's Datasette Advent series, Meta FAIR, BAIR, Quanta Magazine, and Google DeepMind/Google Research dated December 24–31, but either found nothing clearly dated in that window or could not confirm the date reliably enough to include it responsibly — so those sources are omitted this week rather than filled with stale, misdated, or unverified material. A cluster of arXiv papers (including several of this week's) carries a December 24, 2026 submission date, which may reflect a backlog clearing after the winter holidays rather than an unusually concentrated news day.
+</footer>
+
+</div>
+</body>
+</html>
